@@ -11,9 +11,22 @@ An n8n portfolio workflow for discovering remote jobs, estimating CV-to-job fit 
 
 ## Architecture
 
-![AI Powered Job Search Automation system architecture](docs/readme-system-architecture.svg)
-
-Remote OK is the connected source in the exported template. The location flag and Gemini score help prioritize manual review. Google Sheets stores draft application materials for jobs with new URLs. Job applications remain a manual step, and scheduled production execution has not been verified.
+```mermaid
+flowchart LR
+  A[Daily Schedule] --> B[Remote OK API]
+  B --> C[Title filter and location flag]
+  C --> D[Gemini job evaluation]
+  D --> E[Parse and rank]
+  E --> F[Match score >= 70]
+  F --> G[Gemini cover-letter draft]
+  G --> H[Gemini review]
+  H --> I[Prepare draft records]
+  I --> J[Merge candidate and existing sheet rows]
+  I --> K[Google Sheets: Get all rows once]
+  K --> J
+  J --> L[Deduplicate by application URL]
+  L --> M[Append new drafts only]
+```
 
 ## Scope and observed evidence
 
