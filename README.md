@@ -11,23 +11,7 @@ An n8n portfolio workflow for discovering remote jobs, estimating CV-to-job fit 
 
 ## Architecture
 
-```mermaid
-flowchart TD
-  N1["`**Fetch postings from Remote OK**
-The configured n8n schedule starts the connected job-source branch.`"]
-  N2["`**Filter titles and flag eligibility**
-n8n keeps relevant titles and flags location details for human verification.`"]
-  N3["`**Estimate fit against the candidate profile**
-Gemini scores each job, and n8n keeps jobs scoring 70 or higher.`"]
-  N4["`**Prepare cover-letter drafts**
-Gemini generates and reviews a draft for each qualifying posting.`"]
-  N5["`**Write new jobs to the tracker**
-n8n reads existing Google Sheets rows once and appends drafts only for new application URLs.`"]
-  N1 --> N2
-  N2 --> N3
-  N3 --> N4
-  N4 --> N5
-```
+![AI Powered Job Search Automation system architecture](docs/readme-system-architecture.svg)
 
 Remote OK is the connected source in the exported template. The location flag and Gemini score help prioritize manual review. Google Sheets stores draft application materials for jobs with new URLs. Job applications remain a manual step, and scheduled production execution has not been verified.
 
